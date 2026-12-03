@@ -92,6 +92,7 @@ class Enrollment(models.Model):
         return f"{self.user.username} enrolled in {self.course.name}"
 
 
+
 class Question(models.Model):
     course = models.ForeignKey(Course, on_delete=models.CASCADE)
     question_text = models.CharField(max_length=200)
@@ -101,7 +102,6 @@ class Question(models.Model):
         return self.question_text
 
     def is_get_score(self, selected):
-        """Return True only when the exact set of correct choices was selected."""
         selected_ids = {
             item.pk if isinstance(item, Choice) else int(item)
             for item in selected
@@ -114,6 +114,7 @@ class Question(models.Model):
 
         return bool(correct_ids) and selected_ids == correct_ids
 
+
 class Choice(models.Model):
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
     choice_text = models.CharField(max_length=200)
@@ -121,6 +122,7 @@ class Choice(models.Model):
 
     def __str__(self):
         return self.choice_text
+
 
 
 class Submission(models.Model):

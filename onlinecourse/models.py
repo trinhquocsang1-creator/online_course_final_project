@@ -94,11 +94,11 @@ class Enrollment(models.Model):
 
 class Question(models.Model):
     course = models.ForeignKey(Course, on_delete=models.CASCADE)
-    text = models.CharField(max_length=200, default="Question")
-    grade = models.FloatField(default=0)
+    question_text = models.CharField(max_length=200)
+    grade = models.IntegerField(default=0)
 
     def __str__(self):
-        return self.text
+        return self.question_text
 
     def is_get_score(self, selected):
         """Return True only when the exact set of correct choices was selected."""
@@ -107,19 +107,20 @@ class Question(models.Model):
             for item in selected
             if item is not None
         }
+
         correct_ids = set(
             self.choice_set.filter(is_correct=True).values_list("id", flat=True)
         )
-        return bool(correct_ids) and selected_ids == correct_ids
 
+        return bool(correct_ids) and selected_ids == correct_ids
 
 class Choice(models.Model):
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
-    text = models.CharField(max_length=200, default="Choice")
+    choice_text = models.CharField(max_length=200)
     is_correct = models.BooleanField(default=False)
 
     def __str__(self):
-        return self.text
+        return self.choice_text
 
 
 class Submission(models.Model):
